@@ -1,0 +1,19 @@
+services:
+  web:
+    build: ./app
+    ports: ["8081:5000"]
+    depends_on: [db, cache]
+    networks: [net]
+
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: 123
+    networks: [net]
+
+  cache:
+    image: redis
+    networks: [net]
+
+networks:
+  net:
